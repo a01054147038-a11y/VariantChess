@@ -99,3 +99,14 @@ button {
   border-radius: 8px;
   cursor: pointer;
   transition: 0.2s;
+.menu-card .icon {
+  display: block;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", serif;
+  font-size: 76px;
+  color: #f5d58c;
+  text-shadow:
+    0 0 5px #ffe6a0,
+    0 0 15px #d5a94f,
+    0 0 30px #a77c35;
+  margin-bottom: 20px;
+}
