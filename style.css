@@ -14,16 +14,62 @@ body {
 #start-screen {
   min-height: 100vh;
   width: 100%;
-  background:
-    radial-gradient(ellipse at center, #574027, #241b20 55%, #100d16);
+  background: radial-gradient(ellipse at center, #574027, #241b20 55%, #100d16);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 0 15px 5vh;
+  padding: 30px 15px;
+}
+
+.start-content {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+}
+
+.crown {
+  color: #e8c783;
+  font-size: 65px;
+  text-shadow: 0 0 25px #d99a36;
+  margin-bottom: 5px;
+}
+
+.start-content h1 {
+  color: #e8c783;
+  font-size: clamp(28px, 7vw, 42px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 18px #c99a43;
+  margin: 5px 0;
+}
+
+.start-content h2 {
+  color: #f5dba8;
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.english {
+  color: #bda477;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.piece-symbols {
+  color: #e8c783;
+  font-size: clamp(32px, 8vw, 48px);
+  margin: 38px 0;
+  text-shadow: 0 0 15px #c99a43;
+}
+
+.description {
+  color: #e8d4ad;
+  font-size: 18px;
+  margin-bottom: 30px;
 }
 
 .menu-buttons {
   width: min(90%, 360px);
+  margin: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -42,6 +88,7 @@ button {
   background: linear-gradient(#49321b, #21150e);
   border: 2px solid #c99a43;
   border-radius: 9px;
+  cursor: pointer;
 }
 
 .start-button {
