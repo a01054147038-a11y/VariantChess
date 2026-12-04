@@ -9,26 +9,72 @@ body {
   background: #20232b;
   color: white;
   font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#start-screen {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
+  background: radial-gradient(circle, #454039, #17191f);
 }
 
-h1 {
-  font-size: 36px;
-  margin-bottom: 5px;
+.start-content {
+  width: 90%;
+  max-width: 600px;
+  padding: 35px 20px;
 }
 
-p {
-  color: #aaa;
+.start-content h1 {
+  color: #e8c783;
+  font-size: clamp(30px, 7vw, 52px);
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #c9b58f;
+  font-size: 22px;
+}
+
+.chess-symbol {
+  font-size: clamp(35px, 8vw, 65px);
+  color: #e8c783;
+  margin: 40px 0;
+}
+
+.start-content h2 {
+  color: #eee0c5;
   margin-bottom: 30px;
+}
+
+button {
+  display: block;
+  width: 75%;
+  max-width: 300px;
+  margin: 14px auto;
+  padding: 16px;
+  background: #a77b38;
+  border: 1px solid #e8c783;
+  border-radius: 8px;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c2964e;
+}
+
+#game-screen {
+  padding: 25px 10px;
 }
 
 #chessboard {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   width: min(90vw, 650px);
+  margin: 20px auto;
   aspect-ratio: 1 / 1;
   border: 5px solid #b99a6b;
 }
