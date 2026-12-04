@@ -22,21 +22,20 @@ header h1 {
 }
 
 .hero {
-  margin: 70px auto;
-  padding: 60px 20px;
+  margin: 45px auto;
+  padding: 40px 20px;
   max-width: 850px;
   background: #202a3c;
   border-radius: 18px;
 }
 
 .hero h2 {
-  font-size: 42px;
   color: #e6bd70;
 }
 
 button {
-  padding: 15px 25px;
-  margin: 10px;
+  padding: 12px 20px;
+  margin: 8px;
   border: none;
   border-radius: 8px;
   background: #d5a84e;
@@ -44,24 +43,55 @@ button {
   font-weight: bold;
 }
 
-.info {
-  padding: 30px;
+.game {
+  padding: 25px 10px;
 }
 
-.features {
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: min(90vw, 520px);
+  margin: 25px auto;
+  border: 5px solid #d5a84e;
+}
+
+.square {
+  aspect-ratio: 1;
   display: flex;
+  align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  font-size: clamp(15px, 5vw, 38px);
+  cursor: pointer;
+  border: none;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
 }
 
-.features div {
-  padding: 25px;
-  background: #202a3c;
-  border-radius: 12px;
+.light {
+  background: #f0d9b5;
+}
+
+.dark {
+  background: #98704e;
+}
+
+.target {
+  background: #91bd78;
+}
+
+.alfil {
+  color: #171717;
+  font-weight: bold;
+  text-shadow: 1px 1px white;
+}
+
+#message {
+  color: #e6bd70;
 }
 
 footer {
   padding: 30px;
   color: #888;
 }
+
