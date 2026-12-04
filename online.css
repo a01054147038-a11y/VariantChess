@@ -1,3 +1,144 @@
 <button class="secondary-button" onclick="location.href='online.html'">
   🌐 온라인 대전
 </button>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, "Noto Serif KR", serif;
+  color: #f8e8bd;
+  background:
+    radial-gradient(ellipse at top, #59401d 0%, #21180e 48%, #100d09 100%);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  border-bottom: 1px solid #a9823b;
+  background: rgba(12, 9, 5, 0.75);
+}
+
+.topbar h2 {
+  color: #e8c477;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #9b702e;
+}
+
+.topbar span {
+  color: #d5ad61;
+  letter-spacing: 4px;
+}
+
+.container {
+  width: min(1050px, 90%);
+  margin: 55px auto;
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.welcome p {
+  color: #c99c4b;
+  letter-spacing: 5px;
+}
+
+.welcome h1 {
+  color: #f5d58c;
+  font-size: clamp(32px, 6vw, 52px);
+  text-shadow: 0 0 20px #9b702e;
+}
+
+.welcome span {
+  color: #c8b58f;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.menu-card {
+  padding: 32px 22px;
+  text-align: center;
+  background: linear-gradient(145deg, #302314, #17110a);
+  border: 1px solid #a77c35;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px #0008, inset 0 0 20px #9b702e18;
+}
+
+.menu-card .icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.menu-card h2 {
+  color: #efd08b;
+}
+
+.menu-card p {
+  color: #c3b18d;
+  min-height: 42px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  color: #211506;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(135deg, #f5d58c, #b78332);
+  border: 1px solid #ffe4a8;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px #d5a94f88;
+  background: linear-gradient(135deg, #ffe9b5, #d5a348);
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 10px;
+  color: #f8e8bd;
+  background: #100c07;
+  border: 1px solid #9b702e;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #f5d58c;
+  box-shadow: 0 0 10px #d5a94f55;
+}
+
+footer {
+  margin-top: 65px;
+  padding: 25px;
+  text-align: center;
+  color: #927748;
+  border-top: 1px solid #614820;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin-top: 35px;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+  }
+}
