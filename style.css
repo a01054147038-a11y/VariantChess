@@ -6,68 +6,69 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #20232b;
+  background: #100d16;
   color: white;
   font-family: Arial, sans-serif;
-  text-align: center;
 }
 
 #start-screen {
+  position: relative;
+  width: 100%;
   min-height: 100vh;
+  background-image:
+    linear-gradient(to bottom, transparent 45%, rgba(12, 8, 15, 0.35)),
+    url("background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  background: radial-gradient(circle, #454039, #17191f);
+  padding: 0 15px 4vh;
 }
 
-.start-content {
-  width: 90%;
-  max-width: 600px;
-  padding: 35px 20px;
-}
-
-.start-content h1 {
-  color: #e8c783;
-  font-size: clamp(30px, 7vw, 52px);
-  letter-spacing: 4px;
-}
-
-.subtitle {
-  color: #c9b58f;
-  font-size: 22px;
-}
-
-.chess-symbol {
-  font-size: clamp(35px, 8vw, 65px);
-  color: #e8c783;
-  margin: 40px 0;
-}
-
-.start-content h2 {
-  color: #eee0c5;
-  margin-bottom: 30px;
+.menu-buttons {
+  width: min(90%, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 15px;
+  background: rgba(20, 13, 19, 0.82);
+  border: 1px solid #c99a43;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
 }
 
 button {
-  display: block;
-  width: 75%;
-  max-width: 300px;
-  margin: 14px auto;
-  padding: 16px;
-  background: #a77b38;
-  border: 1px solid #e8c783;
-  border-radius: 8px;
-  color: white;
-  font-size: 17px;
+  width: 100%;
+  padding: 15px;
+  color: #f8e5bd;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(#49321b, #21150e);
+  border: 2px solid #c99a43;
+  border-radius: 7px;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 button:hover {
-  background: #c2964e;
+  background: linear-gradient(#89602c, #49321b);
+  box-shadow: 0 0 18px #e8b94f;
+  transform: scale(1.02);
+}
+
+.start-button {
+  color: white;
+  background: linear-gradient(#a87524, #58370e);
+  border-color: #ffe09a;
 }
 
 #game-screen {
+  min-height: 100vh;
   padding: 25px 10px;
+  text-align: center;
+  background: #20232b;
 }
 
 #chessboard {
@@ -89,4 +90,19 @@ button:hover {
 
 .square.dark {
   background: #795b43;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  #start-screen {
+    background-position: center;
+    padding-bottom: 3vh;
+  }
+
+  .menu-buttons {
+    width: 95%;
+  }
 }
