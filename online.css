@@ -113,7 +113,7 @@ button:hover {
 }
 
 input {
-  width: 100%;
+  width: 100%;box-sizing: border-box;
   padding: 13px;
   margin-top: 10px;
   color: #f8e8bd;
