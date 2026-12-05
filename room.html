@@ -86,16 +86,23 @@
     </div>
   </main>
 
- <script>
-  function createRoom() {
-    location.href = "room.html";
-  }
+  <script>
+    let currentCode = "";
 
-  function publicRoom() {
-    alert("공개 대기실은 다음에 만들어요!");
-  }
+    function createRoom() {
+      currentCode = Math.random().toString(36)
+        .substring(2, 8).toUpperCase();
 
-  function joinRoom() {
-    alert("방 참가 기능은 다음에 만들어요!");
-  }
-</script>
+      document.getElementById("room-code").textContent = currentCode;
+      document.getElementById("room-result").style.display = "block";
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(currentCode)
+        .then(() => alert("방 코드가 복사되었습니다!"))
+        .catch(() => alert("코드 복사에 실패했습니다. 직접 복사해주세요."));
+    }
+  </script>
+
+</body>
+</html>
