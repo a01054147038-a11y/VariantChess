@@ -55,23 +55,15 @@
   </main>
 
   <script>
-    function createRoom() {
-      alert("방 생성 기능은 다음 단계에서 만들어요!");
-    }
+  function createRoom() {
+    location.href = "room.html";
+  }
 
-    function publicRoom() {
-      alert("공개 대기실은 다음 단계에서 만들어요!");
-    }
+  function publicRoom() {
+    alert("공개 대기실은 다음에 만들어요!");
+  }
 
-    function joinRoom() {
-      const code = document.getElementById("room-code").value.trim();
-      if (!code) {
-        alert("방 코드를 입력해주세요!");
-        return;
-      }
-      alert("방 코드: " + code);
-    }
-  </script>
-
-</body>
-</html>
+  function joinRoom() {
+    alert("방 참가 기능은 다음에 만들어요!");
+  }
+</script>
