@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Augment Chess - Room</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #59401d, #100d09 75%);
+      color: #f8e8bd;
+      font-family: Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .room-box {
+      width: min(90%, 420px);
+      padding: 35px 25px;
+      text-align: center;
+      background: linear-gradient(145deg, #302314, #17110a);
+      border: 1px solid #a77c35;
+      border-radius: 16px;
+      box-shadow: 0 0 30px #0009;
+    }
+
+    h1 {
+      color: #f5d58c;
+    }
+
+    .piece {
+      font-size: 65px;
+      color: #f5d58c;
+      text-shadow: 0 0 20px #d5a94f;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border: 1px solid #ffe4a8;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f5d58c, #b78332);
+      color: #211506;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    #room-result {
+      display: none;
+      margin-top: 25px;
+      padding: 15px;
+      border: 1px solid #a77c35;
+      border-radius: 8px;
+    }
+
+    #room-code {
+      font-size: 28px;
+      letter-spacing: 5px;
+      color: #ffe4a8;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="room-box">
+    <div class="piece">♛</div>
+    <h1>방 만들기</h1>
+    <p>친구와 함께 Augment Chess를 시작하세요.</p>
+
+    <button onclick="createRoom()">새로운 방 생성</button>
+
+    <div id="room-result">
+      <p>방 코드</p>
+      <div id="room-code"></div>
+      <p>친구에게 이 코드를 알려주세요!</p>
+      <button onclick="copyCode()">코드 복사</button>
+    </div>
+  </main>
+
+  <script>
+    let currentCode = "";
+
+    function createRoom() {
+      currentCode = Math.random().toString(36)
+        .substring(2, 8).toUpperCase();
+
+      document.getElementById("room-code").textContent = currentCode;
+      document.getElementById("room-result").style.display = "block";
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(currentCode)
+        .then(() => alert("방 코드가 복사되었습니다!"))
+        .catch(() => alert("코드 복사에 실패했습니다. 직접 복사해주세요."));
+    }
+  </script>
+
+</body>
+</html>
