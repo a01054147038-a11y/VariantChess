@@ -1,1 +1,119 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Augment Chess - Join Room</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #59401d, #100d09 75%);
+      color: #f8e8bd;
+      font-family: Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .room-box {
+      width: min(90%, 420px);
+      padding: 35px 25px;
+      text-align: center;
+      background: linear-gradient(145deg, #302314, #17110a);
+      border: 1px solid #a77c35;
+      border-radius: 16px;
+      box-shadow: 0 0 30px #0009;
+    }
+
+    .piece {
+      font-size: 65px;
+      color: #f5d58c;
+    }
+
+    h1 { color: #f5d58c; }
+
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    input {
+      background: #100d09;
+      color: #ffe4a8;
+      border: 1px solid #a77c35;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    button {
+      border: 1px solid #ffe4a8;
+      background: linear-gradient(135deg, #f5d58c, #b78332);
+      color: #211506;
+      font-weight: bold;
+    }
+
+    #result {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="room-box">
+    <div class="piece">♞</div>
+    <h1>방 참가</h1>
+    <p>친구에게 받은 방 코드를 입력하세요.</p>
+
+    <input id="room-code" maxlength="6" placeholder="방 코드 입력">
+
+    <button id="join-button">방 참가하기</button>
+
+    <p id="result"></p>
+  </main>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    async function joinRoom() {
+      const code = document.getElementById("room-code")
+        .value.trim().toUpperCase();
+
+      const result = document.getElementById("result");
+
+      if (!code) {
+        result.textContent = "방 코드를 입력해주세요.";
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("rooms")
+        .select("room_code")
+        .eq("room_code", code)
+        .maybeSingle();
+
+      if (error) {
+        result.textContent = "검색 실패: " + error.message;
+        return;
+      }
+
+      if (!data) {
+        result.textContent = "존재하지 않는 방입니다.";
+        return;
+      }
+
+      result.textContent = "방을 찾았습니다! 곧 입장 기능을 연결할게요.";
+    }
+
+    document.getElementById("join-button")
+      .addEventListener("click", joinRoom);
+  </script>
+</body>
+</html>
