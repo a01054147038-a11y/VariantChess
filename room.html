@@ -6,9 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Augment Chess - Room</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -31,9 +29,7 @@
       box-shadow: 0 0 30px #0009;
     }
 
-    h1 {
-      color: #f5d58c;
-    }
+    h1 { color: #f5d58c; }
 
     .piece {
       font-size: 65px;
@@ -86,61 +82,43 @@
     </div>
   </main>
 
-  <script>
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
     let currentCode = "";
 
-    function createRoom() {
+    async function createRoom() {
       currentCode = Math.random().toString(36)
         .substring(2, 8).toUpperCase();
+
+      const { error } = await supabase
+        .from("rooms")
+        .insert({ room_code: currentCode });
+
+      if (error) {
+        alert("방 생성 실패: " + error.message);
+        return;
+      }
 
       document.getElementById("room-code").textContent = currentCode;
       document.getElementById("room-result").style.display = "block";
     }
 
-    function copyCode() {
-      navigator.clipboard.writeText(currentCode)
-        .then(() => alert("방 코드가 복사되었습니다!"))
-        .catch(() => alert("코드 복사에 실패했습니다. 직접 복사해주세요."));
+    async function copyCode() {
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        alert("방 코드가 복사되었습니다!");
+      } catch {
+        alert("코드 복사에 실패했습니다.");
+      }
     }
+
+    document.getElementById("create-room-button")
+      .addEventListener("click", createRoom);
+
+    document.getElementById("copy-code-button")
+      .addEventListener("click", copyCode);
   </script>
 
-<script type="module">
-  import { supabase } from "./supabase.js";
-
-  let currentCode = "";
-
-  async function createRoom() {
-    currentCode = Math.random().toString(36)
-      .substring(2, 8).toUpperCase();
-
-    const { error } = await supabase
-      .from("rooms")
-      .insert({ room_code: currentCode });
-
-    if (error) {
-      alert("방 생성 실패: " + error.message);
-      return;
-    }
-
-    document.getElementById("room-code").textContent = currentCode;
-    document.getElementById("room-result").style.display = "block";
-  }
-
-  async function copyCode() {
-    try {
-      await navigator.clipboard.writeText(currentCode);
-      alert("방 코드가 복사되었습니다!");
-    } catch {
-      alert("코드 복사에 실패했습니다.");
-    }
-  }
-
-  document.getElementById("create-room-button")
-    .addEventListener("click", createRoom);
-
-  document.getElementById("copy-code-button")
-    .addEventListener("click", copyCode);
-</script>
-  
 </body>
 </html>
