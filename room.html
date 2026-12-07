@@ -76,13 +76,13 @@
     <h1>방 만들기</h1>
     <p>친구와 함께 Augment Chess를 시작하세요.</p>
 
-    <button onclick="createRoom()">새로운 방 생성</button>
+    <button id="create-room-button">새로운 방 생성</button>
 
     <div id="room-result">
       <p>방 코드</p>
       <div id="room-code"></div>
       <p>친구에게 이 코드를 알려주세요!</p>
-      <button onclick="copyCode()">코드 복사</button>
+      <button id="copy-code-button">코드 복사</button>
     </div>
   </main>
 
@@ -103,10 +103,43 @@
         .catch(() => alert("코드 복사에 실패했습니다. 직접 복사해주세요."));
     }
   </script>
+
 <script type="module">
   import { supabase } from "./supabase.js";
 
-  console.log("Augment Chess Supabase 연결 준비 완료!");
+  let currentCode = "";
+
+  async function createRoom() {
+    currentCode = Math.random().toString(36)
+      .substring(2, 8).toUpperCase();
+
+    const { error } = await supabase
+      .from("rooms")
+      .insert({ room_code: currentCode });
+
+    if (error) {
+      alert("방 생성 실패: " + error.message);
+      return;
+    }
+
+    document.getElementById("room-code").textContent = currentCode;
+    document.getElementById("room-result").style.display = "block";
+  }
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(currentCode);
+      alert("방 코드가 복사되었습니다!");
+    } catch {
+      alert("코드 복사에 실패했습니다.");
+    }
+  }
+
+  document.getElementById("create-room-button")
+    .addEventListener("click", createRoom);
+
+  document.getElementById("copy-code-button")
+    .addEventListener("click", copyCode);
 </script>
   
 </body>
