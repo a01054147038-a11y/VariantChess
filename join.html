@@ -80,24 +80,21 @@
   </main>
 
   <script type="module">
-    import { supabase } from "./supabase.js";
+  async function joinRoom() {
+    const code = document.getElementById("room-code")
+      .value.trim().toUpperCase();
 
-    async function joinRoom() {
-      const params = new URLSearchParams(location.search);
+    const result = document.getElementById("result");
 
-const code = (
-  params.get("code") ||
-  document.getElementById("room-code").value
-).trim().toUpperCase();
+    if (!code) {
+      result.textContent = "방 코드를 입력해주세요.";
+      return;
+    }
 
-document.getElementById("room-code").value = code;
+    result.textContent = "방을 검색하고 있습니다...";
 
-      const result = document.getElementById("result");
-
-      if (!code) {
-        result.textContent = "방 코드를 입력해주세요.";
-        return;
-      }
+    try {
+      const { supabase } = await import("./supabase.js");
 
       const { data, error } = await supabase
         .from("rooms")
@@ -115,11 +112,16 @@ document.getElementById("room-code").value = code;
         return;
       }
 
-      result.textContent = "방을 찾았습니다! 곧 입장 기능을 연결할게요.";
-    }
+      result.textContent =
+        "방을 찾았습니다! 곧 입장 기능을 연결할게요.";
 
-    document.getElementById("join-button")
-      .addEventListener("click", joinRoom);
+    } catch (error) {
+      result.textContent = "연결 오류: " + error.message;
+    }
+  }
+
+  document.getElementById("join-button")
+    .addEventListener("click", joinRoom);
   </script>
 </body>
 </html>
