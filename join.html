@@ -83,8 +83,14 @@
     import { supabase } from "./supabase.js";
 
     async function joinRoom() {
-      const code = document.getElementById("room-code")
-        .value.trim().toUpperCase();
+      const params = new URLSearchParams(location.search);
+
+const code = (
+  params.get("code") ||
+  document.getElementById("room-code").value
+).trim().toUpperCase();
+
+document.getElementById("room-code").value = code;
 
       const result = document.getElementById("result");
 
