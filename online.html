@@ -64,6 +64,9 @@
   }
 
   function joinRoom() {
-    alert("방 참가 기능은 다음에 만들어요!");
+  location.href = "join.html?code=" +
+    encodeURIComponent(
+      document.getElementById("room-code").value.trim()
+    );
   }
 </script>
