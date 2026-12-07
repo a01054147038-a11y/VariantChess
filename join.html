@@ -116,17 +116,10 @@ document.getElementById("room-code").value = code;
       }
 
       result.textContent = "방을 찾았습니다! 곧 입장 기능을 연결할게요.";
+    }
+
     document.getElementById("join-button")
-  .addEventListener("click", joinRoom);
-
-const params = new URLSearchParams(location.search);
-
-if (params.get("code")) {
-  document.getElementById("room-code").value =
-    params.get("code").toUpperCase();
-
-  joinRoom();
-}
+      .addEventListener("click", joinRoom);
   </script>
 </body>
 </html>
