@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>증강 체스 - 대국</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #17130f;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+  color: white;
+}
+
+.game {
+  width: min(92vw, 620px);
+  text-align: center;
+  padding: 20px;
+}
+
+h1 {
+  color: #d8b56d;
+  margin-bottom: 22px;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 8px solid #694a2d;
+  box-shadow: 0 10px 30px #000;
+}
+
+.square {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 밝은 나무결 */
+.white {
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(
+      2deg,
+      transparent 0px,
+      transparent 9px,
+      rgba(120, 90, 50, 0.10) 10px,
+      transparent 12px
+    );
+}
+
+/* 어두운 나무결 */
+.black {
+  background-color: #000000;
+  background-image:
+    repeating-linear-gradient(
+      -2deg,
+      transparent 0px,
+      transparent 9px,
+      rgba(255, 255, 255, 0.10) 10px,
+      transparent 12px
+    );
+}
+</style>
+</head>
+
+<body>
+
+<div class="game">
+  <h1>♟ 증강 체스</h1>
+  <div class="board" id="board"></div>
+</div>
+
+<script>
+const board = document.getElementById("board");
+
+for (let row = 0; row < 8; row++) {
+  for (let col = 0; col < 8; col++) {
+    const square = document.createElement("div");
+
+    square.className =
+      "square " +
+      ((row + col) % 2 === 0 ? "white" : "black");
+
+    board.appendChild(square);
+  }
+}
+</script>
+
+</body>
+</html>
